@@ -53,21 +53,20 @@
 
       \begin{itemize}[leftmargin=*]
         \item \textbf{Google Earth Engine (GEE):} Plataforma de análisis geoespacial en la nube que permite el procesamiento de grandes cantidades de datos satelitales y geoespaciales. Se utiliza para desarrollar y alojar la aplicación, realizar el análisis de datos y generar visualizaciones interactivas.
-        \item \textbf{GitHub Actions:} Herramienta de integración y entrega continua (CI/CD) que permite automatizar flujos de trabajo. Se utiliza para implementar un puente de interoperabilidad que ingesta datos periódicamente desde fuentes externas (ICEN-IGP).
+        \item \textbf{GitHub Actions:} Herramienta de integración continua y entrega continua (CI/CD) que permite automatizar flujos de trabajo. Se utiliza para implementar un puente de interoperabilidad que ingesta datos periódicamente desde fuentes externas (ICEN-IGP).
         \item \textbf{Python:} Lenguaje de programación utilizado para escribir los scripts de automatización en GitHub Actions.
         \item \textbf{JavaScript-GEE:} Lenguaje de programación utilizado para desarrollar la aplicación en Google Earth Engine, en este caso GEE ofrece un el lenguaje con ajustes específicos para el desarrollo dentro de la plataforma.
         \item \textbf{Datos de anomalía TSM NOAA:} Anomalías de la temperatura superficial del mar (TSM) en la zona 1+2 ENSO obtenidos del dataset Optimum Interpolation Sea Surface Temperature en GEE (NOAA CDR OISST v02r01).
         \item \textbf{Datos de anomalía TSM ICEN:} Anomalías de la temperatura superficial del mar (TSM) en áreas costeras peruanas obtenidos del Índice Costero de El Niño (ICEN) del Instituto Geofísico del Perú (IGP) que se ingesta de manera automatizada mediante GitHub Actions como asset.
-        \item \textbf{Random Forest:} Modelo de machine learning utilizado para la clasificación de la cobertura agrícola a partir de los vectores de Satellite Embedding V1/ANUAL (AlphaEarth Foundations).
-        \item \textbf{Satellite Embedding V1/ANUAL (AlphaEarth Foundations):} Conjunto de vectores de embedding en Google Earth Engine con identificador de datos: \texttt{GOOGLE/SATELLITE\_EMBEDDING/V1/ANNUAL}, versión 1.1, provisto por Google Earth Engine y Google DeepMind. Representa características espectrales y temporales de imágenes satelitales caracterizadas en 64 bandas con resolución temporal continua y está disponible para el periodo \texttt{2017-01-01T00:00:00Z}--\texttt{2025-01-01T00:00:00Z}. Se utiliza como insumo para entrenar el clasificador Random Forest.
-        \item \textbf{Etiquetas de entrenamiento:} Etiquetas digitalizadas manualmente en el software QGIS a partir de imágenes satelitales Sentinel-2/L2A con periodo de adquisición \textit{2024-01-01 a 2024-02-01} que identifican áreas de cultivos agrícolas en la zona de Lambayeque-Perú, utilizadas para entrenar el modelo de clasificación.
+        \item \textbf{Random Forest:} Modelo de machine learning utilizado para la clasificación de la cobertura agrícola a partir de los vectores de Satellite Embedding V1/ANUAL (AlphaEarth Foundations). Ampliar la sustentación teórica y referenciar (citar).
+        \item \textbf{Satellite Embedding V1/ANUAL (AlphaEarth Foundations:)} Conjunto de vectores de embedding en Google Earth Engine con identificador de datos: \texttt{GOOGLE/SATELLITE\_EMBEDDING/V1/ANNUAL}, versión 1.1, provisto por Google Earth Engine y Google DeepMind. Representa características espectrales y temporales de imágenes satelitales caracterizadas en 64 bandas con resolución temporal continua y está disponible para el periodo \texttt{2017-01-01T00:00:00Z}--\texttt{2025-01-01T00:00:00Z}. Se utiliza como insumo para entrenar el clasificador Random Forest.
+        \item \textbf{Etiquetas de entrenamiento:} Etiquetas digitalizadas manualmente en el software QGIS a partir de imágenes satelitales Sentinel-2/L2A con periodo de adquisición \textit{2024-01-01 al 2024-02-01} que identifican áreas de cultivos agrícolas en la zona de Lambayeque-Perú, utilizadas para entrenar el modelo de clasificación.
         \item \textbf{Índice NDVI:} Índice diferencial normalizado de vegetación calculado a partir de las imágenes satelitales para monitorear la dinámica de la cobertura agrícola.
       \end{itemize}
 
     \subsection{Clasificación de la cobertura agrícola}
 
       Para la clasificación de la cobertura agrícola se utiliza un modelo de Random Forest con 200 árboles de decisión entrenado sobre los vectores de Satellite Embedding V1/ANUAL (AlphaEarth Foundations) con etiquetas de cultivos agrícolas obtenidos a través de imágenes de satelitales (Sentinel-2/L2A) en la zona de Lambayeque-Perú. Se generaron más de 300 polígonos de muestra representativos y balanceados en dos clases: cobertura agrícola y no agrícola.
-
       \begin{figure}[H]
         \centering
         \includegraphics[width=0.45\textwidth]{assets/gee/etiquetas.png}
@@ -89,7 +88,7 @@
           \textbf{Real: No Agrícola} & 119   & 7352 \\
           \hline
         \end{tabular}
-        \caption{Matriz de confusión del modelo RF. División entrenamiento/validación realizada a nivel de polígono; evaluación calculada sobre n=11 205 píxeles de validación, provenientes de los polígonos no usados en entrenamiento. Se observa que el modelo clasifica correctamente 3216 píxeles de cobertura agrícola y 7352 píxeles de no agrícola, mientras que comete 518 falsos negativos y 119 falsos positivos.}
+        \caption{Matriz de confusión del modelo RF. División entrenamiento/validación realizada a nivel de polígono; evaluación calculada sobre n=11 205 píxeles de validación, provenientes de los polígonos no usados en entrenamiento. }
         \label{tab:matriz-confusion}
       \end{table}
 
@@ -129,7 +128,7 @@
           \textbf{No agrícola}  & 6.58\%  & 1.59\%  \\
           \hline
         \end{tabular}
-        \caption{Errores de omisión y comisión por clase del modelo RF, explican la proporción de falsos negativos y falsos positivos respectivamente, complementando la información de la matriz de confusión.}
+        \caption{Errores de omisión y comisión por clase del modelo RF, explican la proporción de falsos negativos y falsos positivos respectivamente, complementando la información de la matriz de confusión. }
         \label{tab:errores-omision-comision}
       \end{table}
 
@@ -142,7 +141,7 @@
       \begin{figure}[H]
         \centering
         \includegraphics[width=0.45\textwidth]{assets/gee/mascara.png}
-        \caption{Máscara de cobertura agrícola del distrito de Chincha Baja (Ica), obtenida al aplicar, sin reentrenamiento, el modelo entrenado con etiquetas agrícolas de Lambayeque, Perú, obtenidas a través de imágenes satelitales (Sentinel-2/L2A), sobre vectores de Satellite Embedding V1/ANUAL (AlphaEarth Foundations). Resultado ilustrativo de la capacidad de generalización del modelo a otros valles costeros.}
+        \caption{Máscara de cobertura agrícola del distrito de Chincha Baja (Ica), obtenida al aplicar, sin reentrenamiento, el modelo entrenado con etiquetas agrícolas de Lambayeque, Perú, obtenidas a través de imágenes satelitales (Sentinel-2/L2A), sobre vectores de Satellite Embedding V1/ANUAL (AlphaEarth Foundations). Resultado ilustrativo de la capacidad de generalización del modelo a otros valles costeros. }
       \end{figure}
 
       \subsection{Registro del monitoreo de la relación entre anomalías de TSM y dinámica agrícola}
@@ -177,7 +176,7 @@
 
         \section{Funcionalidades}
 
-          Para un usuario final, la aplicación ofrece una interfaz interactiva que permite seleccionar el área de interés para conocer la tendencia actual de la anomalía de la temperatura superficial del mar y como históricamente tal área a respondido a estas anomalías a través del índice NDVI.
+          Para un usuario final la aplicación ofrece una interfaz interactiva que permite seleccionar el área de interés para conocer la tendencia actual de la anomalía de la temperatura superficial del mar y como históricamente tal área a respondido a estas anomalías a través del índice NDVI.
 
           \subsection{Descripción}
 
@@ -191,12 +190,12 @@
 
           \subsection{Selección de área de interés}
 
-            Se construyó un panel de selección de área de interés que lista mediante un formulario desplegable entidades geográficas asociadas al orden político-administrativo a nivel de distritos y un mes de análisis permitiendo capturar los parámetros necesarios para el cálculo del producto de monitoreo.
+            Se contruyó un panel de selección de área de interés que lista mediante un formulario desplegable entidades geográficas asociadas al orden político-administrativo a nivel de distritos y un mes de análisis permitiendo capturar los parámetros necesarios para el cálculo del producto de monitoreo.
 
             \begin{figure}[H]
               \centering
               \includegraphics[width=0.45\textwidth]{assets/gee/form.png}
-              \caption{Formulario de selección de área de interés y mes de análisis.}
+              \caption{Formulario de selección de área de interés y mes de análisis. }
             \end{figure}
 
           \section{Impacto}
@@ -205,7 +204,7 @@
 
           \section{Limitaciones y futuras mejoras}
 
-            La generación de etiquetas de entrenamiento a partir de imágenes satelitales puede introducir un "sesgo geográfico "que puede limitar la clasificación a áreas con características similares como altitud, tipo de cultivo, entre otros. Para evitar esto es posible diversificar las etiquetas de muestra generadas de manera que cubran una mayor variedad de estas características.
+            La generación de etiquetas de entrenamiento a partir de imágenes satelitales puede introducir un "sesgo geográfico "que puede limitar la clansificación a áreas con características similares como altitud, tipo de cultivo, entre otros. Para evitar esto es posible diversificar las etiquetas de muestra generadas de manera que cubran una mayor variedad de estas características.
 
             Por otro lado, al relacionarla con las anomalías de la temperatura superficial del mar (TSM) en la zona 1+2 ENSO el aprovechamiento de esta información se limita a las zonas costeras donde mayor es la influencia de estas anomalías, para mejorar esto es posible integrar otros productos como índices de humedad, índices de estrés hídrico, etc, que permitan ofrecer un análisis más completo de la relación entre el clima y la agricultura en distintas zonas del país.
 
