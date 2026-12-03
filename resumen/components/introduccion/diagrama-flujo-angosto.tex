@@ -1,0 +1,42 @@
+% =====================================================================
+%  Diagrama de flujo metodológico (ancho de UNA columna)
+%  Se inserta con:  \input{components/introduccion/diagrama-flujo}
+%  Dentro de multicols hay que usar [H] (paquete float, ya cargado).
+% =====================================================================
+\begin{figure}[H]
+  \centering
+  \begin{flujo}[node distance=5mm and 4mm,
+                bloque/.append style={ancho=7.6cm}]
+
+    % --- Fuentes de datos (3 cilindros en fila) ---
+    \datos[tono=turquesa, minimum width=2.1cm, minimum height=1.3cm, font=\sffamily\scriptsize\bfseries]
+      {d1}{AlphaEarth\\A00--A63}
+    \datos[right=of d1, tono=turquesa, minimum width=2.1cm, minimum height=1.3cm, font=\sffamily\scriptsize\bfseries]
+      {d2}{MODIS\\serie NDVI}
+    \datos[right=of d2, tono=turquesa, minimum width=2.1cm, minimum height=1.3cm, font=\sffamily\scriptsize\bfseries]
+      {d3}{NOAA OISST\\anomalías TSM}
+
+    % --- Bloques con título y contenido ---
+    \bloque[below=7mm of d2, numero=1]{ing}{Ingesta automatizada}
+      {GitHub Actions actualiza a diario el ICEN en los \emph{assets} de GEE.}
+    \bloque[below=of ing, numero=2, tono=morado]{cla}{Clasificación y validación}
+      {Random Forest sobre \emph{embeddings} y NDVI; validación por polígonos.}
+    \bloque[below=of cla, numero=3, tono=naranja]{vul}{Vulnerabilidad agrícola}
+      {Cruce de la cobertura agrícola con las anomalías de TSM (zona 1+2).}
+    \bloque[below=of vul, numero=4, tono=verde]{app}{Aplicación en GEE}
+      {Visualización interactiva y monitoreo continuo.}
+
+    % --- Flechas ---
+    \flecha{d1.south}{d1.south |- ing.north}
+    \flecha{d2.south}{ing.north}
+    \flecha{d3.south}{d3.south |- ing.north}
+    \flecha{ing}{cla}
+    \flecha{cla}{vul}
+    \flecha{vul}{app}
+
+    % --- Agrupación ---
+    \fase[tono=turquesa]{fuentes}{(d1)(d2)(d3)}{Fuentes de datos}
+  \end{flujo}
+  \caption{Flujo metodológico del sistema de monitoreo.}
+  \label{fig:flujo}
+\end{figure}

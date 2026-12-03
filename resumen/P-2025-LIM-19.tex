@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
 
+
 %===============================
 %
 %          📦 Paquetes
@@ -7,13 +8,14 @@
 %===============================
 
 % === Configuración del documento y tipografía ===
-\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=3cm, right=3cm]{geometry}
-\usepackage[spanish]{babel}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm, headheight=14pt, headsep=0.8cm, footskip=1.2cm]{geometry} % Márgenes de 2 cm: con 3 cm cada columna quedaba muy angosta (~7 cm) y el texto justificado se estira
+\usepackage[spanish]{babel}     % Idioma: guiones, nombres ("Índice", "Figura") y buena separación silábica
+% \usepackage[spanish,es-tabla]{babel}  % Alternativa: usa "Tabla" en vez de "Cuadro" en los captions
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{eulervm}
-\usepackage{microtype}
-\usepackage{xurl}
+\usepackage{microtype}          % Ajuste óptico de márgenes y espaciado (cargar después de fuentes)
+\usepackage{nowidow}            % Evita viudas y huérfanas (una sola línea de un párrafo aislada arriba o abajo de una columna)
 
 % === Gráficos y representaciones visuales ===
 \usepackage{tikz}
@@ -21,6 +23,7 @@
 \pgfplotsset{compat=1.18}
 \usepackage{graphicx}
 \usepackage{subcaption}
+\usepackage{flujograma}
 
 % === Estilo y personalización ===
 \usepackage{titling}
@@ -38,13 +41,57 @@
 % === Estructura y disposición del contenido ===
 \usepackage{array}
 \usepackage{multicol}
-\usepackage{float}
+\usepackage{float}              % Ojo: habilita [H]; dentro de multicols es la única forma de colocar figuras (las [t] se pierden)
 \usepackage{indentfirst}
 \usepackage{enumitem}
 
 % === Hipervínculos y referencias ===
 \usepackage{tocbibind}
-\usepackage[colorlinks=true, linkcolor=black]{hyperref}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue!50!black]{hyperref} % Enlaces sobrios: negro en referencias internas, azul oscuro en URLs
+\usepackage{xurl}               % Permite cortar URLs en cualquier carácter (cargar después de hyperref)
+
+%===============================
+%
+%          🔧 Ajustes de composición
+%
+%===============================
+
+% === Overfull hbox y página ===
+\setlength{\emergencystretch}{3em}  % Tercer pase de TeX con más espacio entre palabras antes de aceptar un overfull (clave en columnas angostas)
+% \setlength{\overfullrule}{5pt}    % Solo para depurar: marca con una barra negra cada línea overfull
+\raggedbottom                       % No estira el espacio vertical para llenar la página
+
+% === Columnas (multicol) ===
+\setlength{\columnsep}{0.7cm}       % Espacio entre las dos columnas
+\setlength{\columnseprule}{0pt}     % Grosor de la línea entre columnas (0 = sin línea; prueba 0.4pt)
+\raggedcolumns                      % No estira el espacio vertical para igualar columnas: evita huecos enormes tras un título (como \raggedbottom, pero para multicols)
+\setlength{\premulticols}{4\baselineskip}  % Espacio mínimo libre en la página para iniciar un multicols (si no, salta de página)
+\setlength{\multicolsep}{0.8em plus 0.2em minus 0.2em}  % Espacio antes y después del bloque de columnas
+
+% === Flotantes (por defecto son muy estrictos) ===
+\renewcommand{\topfraction}{0.9}        % Máx. fracción de la página que pueden ocupar los flotantes arriba
+\renewcommand{\bottomfraction}{0.8}     % Máx. fracción de la página que pueden ocupar los flotantes abajo
+\renewcommand{\textfraction}{0.1}       % Mín. fracción de la página que debe ser texto
+\renewcommand{\floatpagefraction}{0.8}  % Mín. fracción ocupada para que una página sea solo de flotantes
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}       % Espacio entre flotantes consecutivos
+\setlength{\textfloatsep}{10pt plus 2pt minus 4pt}  % Espacio entre un flotante (arriba/abajo) y el texto
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}      % Espacio alrededor de un flotante [h] dentro del texto
+
+% === Captions de figuras y tablas ===
+\captionsetup{font=small, labelfont=bf, labelsep=period, skip=6pt}  % Caption en 10 pt, etiqueta en negrita ("Figura 1.") y 6 pt de separación
+
+% === Listas ===
+\setlist{itemsep=0pt, parsep=0pt, topsep=0.4em, partopsep=0pt, leftmargin=1.6em}  % Listas compactas, con sangría corta para columnas angostas
+
+% === Espacio alrededor de ecuaciones ===
+\makeatletter
+\g@addto@macro\normalsize{%             % Se añade a \normalsize porque cada cambio de tamaño reinicia estos valores
+  \setlength\abovedisplayskip{6pt plus 2pt minus 2pt}
+  \setlength\belowdisplayskip{6pt plus 2pt minus 2pt}
+  \setlength\abovedisplayshortskip{2pt plus 1pt minus 1pt}
+  \setlength\belowdisplayshortskip{4pt plus 1pt minus 1pt}
+}
+\makeatother
 
 %===============================
 %
@@ -53,46 +100,62 @@
 %===============================
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[R]{\textit{Geotón 2026}}
-\fancyfoot[R]{\thepage}
-\setlength{\headheight}{14pt}
-\addtolength{\topmargin}{-2pt}
+\fancyhead[R]{\small\itshape Geotón 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}    % Línea fina bajo la cabecera
 
 %======================================
 %
-%          📑 Espaciado de Párrafos
+%          📑 Párrafos y jerarquía de títulos
 %
 %======================================
 
-\setlength{\parskip}{0em}
-\setlength{\parindent}{0em}
+% === Párrafos ===
+\setlength{\parindent}{1.2em}           % Sangría: sin ella (y con parskip 0) los párrafos no se distinguían entre sí
+\setlength{\parskip}{0pt plus 0.5pt}    % Sin espacio entre párrafos; una pizca de estiramiento ayuda a cuadrar columnas
+% \setstretch{1.05}                     % Opcional: interlineado un poco más abierto
 
-\titlespacing*{\section}
-  {0pt}{1em}{0.4em}
-\titlespacing*{\subsection}
-  {0pt}{0.8em}{0.3em}
-
+% === Jerarquía: tamaño y estilo bajan un escalón por nivel (12 pt / 11 pt / 11 pt cursiva) ===
 \titleformat{\section}
-  {\normalsize\bfseries}{\thesection}{1em}{}
-
+  {\large\bfseries}{\thesection}{0.6em}{}                  % 1  Sección: 12 pt negrita
 \titleformat{\subsection}
-  {\small\bfseries}{\thesubsection}{1em}{}
+  {\normalsize\bfseries}{\thesubsection}{0.6em}{}          % 1.1  Subsección: 11 pt negrita
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\itshape}{\thesubsubsection}{0.6em}{} % 1.1.1  Subsubsección: 11 pt negrita cursiva
+\titleformat{\paragraph}[runin]
+  {\normalsize\itshape}{}{0pt}{}[.\ ]                      % Párrafo con título en línea, en cursiva (sin numerar)
+
+% === Espacio antes y después de cada título (con estiramiento para cuadrar columnas) ===
+\titlespacing*{\section}
+  {0pt}{1.4em plus 0.3em minus 0.2em}{0.6em plus 0.1em}
+\titlespacing*{\subsection}
+  {0pt}{1.1em plus 0.3em minus 0.2em}{0.5em plus 0.1em}
+\titlespacing*{\subsubsection}
+  {0pt}{0.9em plus 0.2em minus 0.1em}{0.4em plus 0.1em}
+\titlespacing*{\paragraph}
+  {0pt}{0.6em plus 0.2em minus 0.1em}{0.6em}
+
+
+
 %======================================
 %
 %          📕 Estructura del título
 %
 %======================================
-\title{
-  \vspace{-3em}
-  {\Large \textbf{Monitoreo de la vulnerabilidad agrícola ante anomalías de la temperatura superficial del mar en la zona 1+2 ENSO: Aplicación en Google Earth Engine integrando clasificación por aprendizaje automático e ingesta automatizada de datos de fuentes externas}}\\[0.4em]
-}
+\pretitle{\begin{center}\Large\bfseries}    % Título: 14.4 pt negrita centrado
+\posttitle{\par\end{center}\vskip 0.6em}
+\preauthor{\begin{center}\normalsize}       % Autores: 11 pt centrado
+\postauthor{\par\end{center}\vskip 0.4em}
+\predate{}\postdate{}                       % Sin fecha ni espacio reservado para ella
+\setlength{\droptitle}{-2em}                % Sube el bloque del título (reemplaza el \vspace{-3em} manual)
+\title{Monitoreo de la vulnerabilidad agrícola ante anomalías de la temperatura superficial del mar en la zona 1+2 ENSO: Aplicación en Google Earth Engine integrando clasificación por aprendizaje automático e ingesta automatizada de datos de fuentes externas}
 \author{
   Huatay Salcedo, Luis Elías \quad \texttt{hsluis4326@gmail.com}\\
   ORCID: \texttt{0009-0006-2004-4918}
 }
+\date{}
 
 \begin{document}
-\date{}
 
 %======================================
 %

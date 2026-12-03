@@ -1,0 +1,40 @@
+% =====================================================================
+%  Diagrama de flujo a ANCHO (17 cm de texto)
+%  Usar FUERA de multicols:
+%     \end{multicols}
+%     \input{components/introduccion/diagrama-flujo-ancho}
+%     \begin{multicols}{2}
+% =====================================================================
+\begin{figure}[t]
+  \centering
+  \begin{flujo}[node distance=8mm and 7mm,
+                bloque/.append style={ancho=3.1cm}]
+
+    \datos[tono=turquesa, minimum width=2.4cm, minimum height=1.3cm, font=\sffamily\scriptsize\bfseries]
+      {d2}{MODIS\\serie NDVI}
+    \datos[above=of d2, tono=turquesa, minimum width=2.4cm, minimum height=1.3cm, font=\sffamily\scriptsize\bfseries]
+      {d1}{AlphaEarth\\A00--A63}
+    \datos[below=of d2, tono=turquesa, minimum width=2.4cm, minimum height=1.3cm, font=\sffamily\scriptsize\bfseries]
+      {d3}{NOAA OISST\\anomalías TSM}
+
+    \bloque[right=of d2, numero=1]{ing}{Ingesta automatizada}
+      {GitHub Actions actualiza a diario el ICEN en los \emph{assets} de GEE.}
+    \bloque[right=of ing, numero=2, tono=morado]{cla}{Clasificación y validación}
+      {Random Forest sobre \emph{embeddings} y NDVI; validación por polígonos.}
+    \bloque[right=of cla, numero=3, tono=naranja]{vul}{Vulnerabilidad agrícola}
+      {Cruce de la cobertura agrícola con las anomalías de TSM (zona 1+2).}
+    \bloque[right=of vul, numero=4, tono=verde]{app}{Aplicación en GEE}
+      {Visualización interactiva y monitoreo continuo.}
+
+    \flechaHV{d1.east}{ing.north}
+    \flecha{d2}{ing}
+    \flechaHV{d3.east}{ing.south}
+    \flecha{ing}{cla}
+    \flecha{cla}{vul}
+    \flecha{vul}{app}
+
+    \fase[tono=turquesa]{fuentes}{(d1)(d2)(d3)}{Fuentes de datos}
+  \end{flujo}
+  \caption{Flujo metodológico del sistema de monitoreo.}
+  \label{fig:flujo-ancho}
+\end{figure}

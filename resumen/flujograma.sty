@@ -1,0 +1,203 @@
+%% =====================================================================
+%%  flujograma.sty  --  Plantilla de diagramas de flujo con TikZ
+%%  Bloques con TÍTULO y CONTENIDO, flechas configurables, fases,
+%%  nodos de inicio/fin, decisión, entrada/salida y datos.
+%%
+%%  Uso:   \usepackage{flujograma}
+%%  Requiere: tikz, tcolorbox (skins), adjustbox, xcolor
+%% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{flujograma}[2026/12/02 v1.0 Diagramas de flujo con TikZ]
+
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage[skins]{tcolorbox}
+\RequirePackage{adjustbox}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,%
+                calc,fit,backgrounds,babel}
+
+% ---------------------------------------------------------------------
+%  1. PALETA DE TONOS  (usa:  tono=azul, verde, naranja, rojo, ...)
+%     Para crear uno nuevo:  \fbnuevotono{nombre}{RRGGBB}
+% ---------------------------------------------------------------------
+\newcommand{\fbnuevotono}[2]{\definecolor{fb-#1}{HTML}{#2}}
+\fbnuevotono{azul}{1F4E79}
+\fbnuevotono{verde}{2E7D32}
+\fbnuevotono{naranja}{D35400}
+\fbnuevotono{rojo}{B71C1C}
+\fbnuevotono{morado}{5E35B1}
+\fbnuevotono{turquesa}{00796B}
+\fbnuevotono{gris}{455A64}
+
+\makeatletter
+% ---------------------------------------------------------------------
+%  2. VALORES POR DEFECTO  (se cambian con \fbsetup{...})
+% ---------------------------------------------------------------------
+\def\fb@tono{fb-azul}
+\def\fb@num{}
+\def\fb@shape{none}
+\def\fb@ancho{4.8cm}          % ancho de los bloques
+\def\fb@radio{3pt}            % radio de esquinas
+\def\fb@borde{0.8pt}          % grosor del borde
+\def\fb@sombra{drop fuzzy shadow=black!35}
+\def\fb@fcolor{fb-gris}       % color de flechas
+\def\fb@fgrosor{1.1pt}        % grosor de flechas
+\def\fb@fpunta{Stealth}       % punta: Stealth, Latex, Triangle, To, Circle...
+\def\fb@flen{3mm}             % largo de la punta
+\def\fb@fwid{2.4mm}           % ancho de la punta
+\def\fb@lpos{0.5}             % posición de la etiqueta sobre la flecha
+\def\fb@dancho{2.6cm}         % ancho de texto en decisiones
+
+\pgfkeys{/fb/.cd,
+  ancho/.store in=\fb@ancho,
+  radio/.store in=\fb@radio,
+  borde/.store in=\fb@borde,
+  tono/.code={\def\fb@tono{fb-#1}},
+  sombra/.is choice,
+  sombra/true/.code={\def\fb@sombra{drop fuzzy shadow=black!35}},
+  sombra/false/.code={\def\fb@sombra{}},
+  sombra/.default=true,
+  flecha color/.store in=\fb@fcolor,
+  flecha grosor/.store in=\fb@fgrosor,
+  punta/.store in=\fb@fpunta,
+  punta largo/.store in=\fb@flen,
+  punta ancho/.store in=\fb@fwid,
+  ancho decision/.store in=\fb@dancho,
+}
+
+% Redefine el estilo "flecha" con los valores vigentes
+\newcommand\fb@redefineflecha{%
+  \edef\fb@tmp{\noexpand\tikzset{flecha/.style={%
+    draw=\fb@fcolor, line width=\fb@fgrosor,
+    -{\fb@fpunta[length=\fb@flen,width=\fb@fwid]}}}}%
+  \fb@tmp}
+\fb@redefineflecha
+\newcommand{\fbsetup}[1]{\pgfqkeys{/fb}{#1}\fb@redefineflecha}
+
+% ---------------------------------------------------------------------
+%  3. BLOQUE CON TÍTULO Y CONTENIDO
+% ---------------------------------------------------------------------
+\newcommand\fb@badge[1]{%
+  \tikz[baseline=(fbb.base)]\node[circle,fill=white,text=\fb@tono,
+    inner sep=1pt,minimum size=1.35em,font=\bfseries\scriptsize\sffamily]
+    (fbb){#1};}
+
+\newcommand\fb@titulo[1]{%
+  \ifx\fb@num\@empty #1\else\fb@badge{\fb@num}\hspace{0.55em}#1\fi}
+
+\tcbset{fb sombra/.code={\expandafter\tcbset\expandafter{\fb@sombra}}}
+
+\newcommand{\fb}[2]{%
+  \begin{tcolorbox}[enhanced, width=\fb@ancho,
+    boxrule=\fb@borde, arc=\fb@radio, outer arc=\fb@radio,
+    colframe=\fb@tono!85!black, colback=\fb@tono!7, colbacktitle=\fb@tono,
+    coltitle=white, fonttitle=\bfseries\sffamily\small,
+    fontupper=\sffamily\footnotesize, halign=flush left,
+    title={\hyphenpenalty=10000\exhyphenpenalty=10000 \fb@titulo{#1}}, toptitle=1.2mm, bottomtitle=1.2mm,
+    left=2.5mm, right=2.5mm, top=1.8mm, bottom=1.8mm,
+    fb sombra]
+  #2
+  \end{tcolorbox}}
+
+% ---------------------------------------------------------------------
+%  4. ESTILOS TikZ
+% ---------------------------------------------------------------------
+\tikzset{
+  % claves utilizables en cualquier nodo:  tono=, ancho=, numero=
+  tono/.code={\def\fb@tono{fb-#1}\tikzset{fb apply}},
+  fb shape/.store in=\fb@shape,
+  fb apply/.code={\tikzset{fb color \fb@shape}},
+  fb color none/.style={},
+  fb color terminal/.style={draw=\fb@tono!85!black, fill=\fb@tono},
+  fb color suave/.style={draw=\fb@tono!85!black, fill=\fb@tono!12,
+                         text=\fb@tono!60!black},
+  fb color fase/.style={draw=\fb@tono!70, fill=\fb@tono!4},
+  fb color fasetitulo/.style={draw=none, fill=\fb@tono},
+  ancho/.store in=\fb@ancho,
+  numero/.store in=\fb@num,
+  pos etiqueta/.store in=\fb@lpos,
+  %
+  flujo base/.style={node distance=9mm and 12mm,
+    every node/.style={font=\sffamily\small}, line cap=round, line join=round},
+  %
+  bloque/.style={inner sep=0pt, outer sep=0pt, numero={}},
+  %
+  terminal/.style={rounded rectangle, rounded rectangle arc length=180,
+    minimum height=9mm, minimum width=3cm, inner xsep=6mm, align=center,
+    font=\bfseries\sffamily\small, text=white, line width=\fb@borde,
+    fb shape=terminal, fb apply},
+  %
+  decision/.style={diamond, aspect=2, inner sep=1pt, text width=\fb@dancho,
+    align=center, font=\bfseries\sffamily\small, line width=\fb@borde,
+    fb shape=suave, fb apply},
+  %
+  entrada/.style={trapezium, trapezium left angle=72, trapezium right angle=108,
+    trapezium stretches body, minimum height=9mm, minimum width=3.4cm,
+    inner xsep=3mm, align=center, font=\sffamily\small\bfseries,
+    line width=\fb@borde,
+    fb shape=suave, fb apply},
+  %
+  datos/.style={cylinder, shape border rotate=90, aspect=0.25,
+    minimum height=1.6cm, minimum width=2.6cm, align=center,
+    font=\sffamily\small\bfseries, line width=\fb@borde,
+    fb shape=suave, fb apply},
+  %
+  fase/.style={rounded corners=6pt, dashed, inner sep=4mm,
+    line width=0.8pt,
+    fb shape=fase, fb apply},
+  fase titulo/.style={anchor=south west, inner xsep=7pt, inner ysep=3pt,
+    font=\bfseries\sffamily\scriptsize, text=white, rounded corners=2pt,
+    fb shape=fasetitulo, fb apply},
+  %
+  etiqueta/.style={fill=white, inner sep=2pt, text=black!75,
+    font=\sffamily\scriptsize\bfseries, align=center},
+  %
+  % variantes de flecha (se combinan:  [flecha, punteada, punta=Latex])
+  punta/.style={-{#1[length=\fb@flen,width=\fb@fwid]}},
+  doble/.style={{Stealth[length=\fb@flen,width=\fb@fwid]}-%
+                {Stealth[length=\fb@flen,width=\fb@fwid]}},
+  sin punta/.style={-},
+  punteada/.style={dash pattern=on 3pt off 2.5pt},
+  gruesa/.style={line width=2pt},
+}
+
+% ---------------------------------------------------------------------
+%  5. COMANDOS DE ALTO NIVEL
+%     \bloque [opciones]{nombre}{Título}{Contenido}
+% ---------------------------------------------------------------------
+\NewDocumentCommand{\bloque}{O{} m m m}{%
+  \node[bloque,#1] (#2) {\fb{#3}{#4}};}
+\NewDocumentCommand{\terminal}{O{} m m}{\node[terminal,#1] (#2) {#3};}
+\NewDocumentCommand{\decision}{O{} m m}{\node[decision,#1] (#2) {#3};}
+\NewDocumentCommand{\entrada}{O{} m m}{\node[entrada,#1] (#2) {#3};}
+\NewDocumentCommand{\datos}{O{} m m}{\node[datos,#1] (#2) {#3};}
+
+% Flechas:  \flecha[opciones]{A}{B}{etiqueta opcional}
+%   \flecha   : recta        \flechaHV : horizontal y luego vertical
+%                            \flechaVH : vertical y luego horizontal
+\NewDocumentCommand{\flecha}{O{} m m o}{%
+  \draw[flecha,#1] (#2) -- (#3)
+    \IfValueT{#4}{node[etiqueta,pos=\fb@lpos]{#4}};}
+\NewDocumentCommand{\flechaHV}{O{} m m o}{%
+  \draw[flecha,rounded corners=4pt,#1] (#2) -| (#3)
+    \IfValueT{#4}{node[etiqueta,pos=\fb@lpos]{#4}};}
+\NewDocumentCommand{\flechaVH}{O{} m m o}{%
+  \draw[flecha,rounded corners=4pt,#1] (#2) |- (#3)
+    \IfValueT{#4}{node[etiqueta,pos=\fb@lpos]{#4}};}
+
+% Fase (agrupa nodos):  \fase[opciones]{nombre}{(n1)(n2)}{Título}
+\NewDocumentCommand{\fase}{O{} m m m}{%
+  \begin{scope}[on background layer]
+    \node[fase,fit={#3},#1] (#2) {};
+    \node[fase titulo,#1] at (#2.north west) {#4};
+  \end{scope}}
+
+% ---------------------------------------------------------------------
+%  6. ENTORNO  (se reduce solo si excede el ancho de la columna)
+% ---------------------------------------------------------------------
+\newenvironment{flujo}[1][]{%
+  \begin{adjustbox}{max width=\linewidth}%
+  \begin{tikzpicture}[flujo base,#1]}{%
+  \end{tikzpicture}\end{adjustbox}}
+\makeatother
+\endinput

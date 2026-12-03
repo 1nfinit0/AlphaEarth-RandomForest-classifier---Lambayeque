@@ -1,0 +1,159 @@
+% =====================================================================
+% Diagrama metodológico general en el formato de macros `flujo`.
+% Insertar FUERA de multicols:
+%   \end{multicols}
+%   \input{components/introduccion/diagrama-flujo-general}
+%   \begin{multicols}{2}
+%
+% Conserva las tres ramas del diagrama general en el orden A - C - B:
+% A) Preparación del clasificador.
+% C) Monitoreo de vegetación.
+% B) Indicador de anomalía TSM.
+%
+% La salida A alimenta específicamente la etapa 4 de C.
+% Solo las salidas C y B alimentan la integración de productos.
+% =====================================================================
+\begin{figure}[H]
+  \centering
+
+  \begin{adjustbox}{
+    max totalsize={\textwidth}{1\textheight},
+    center
+  }
+
+  \begin{flujo}[
+    node distance=4mm and 8mm,
+    bloque/.append style={ancho=4.8cm}
+  ]
+ % ---------------------------------------------------------------
+    % Aplicación: inicia el análisis cuando se seleccionan distrito y mes.
+    % ---------------------------------------------------------------
+    \bloque[tono=azul,
+            minimum width=4.6cm, minimum height=1.3cm,
+            font=\sffamily\scriptsize]
+      {app}{APLICACIÓN}
+      {Disparado desde que el usuario elige distrito y mes de análisis.}
+
+    % ---------------------------------------------------------------
+    % Fuentes de datos, distribuidas en el orden A - C - B.
+    % ---------------------------------------------------------------
+    \datos[below=of app, xshift=-5cm, tono=turquesa,
+           minimum width=4.2cm, minimum height=1.15cm,
+           font=\sffamily\scriptsize\bfseries]
+      {dA}{AlphaEarth A00--A63\\Sentinel-2/L2A: etiquetas QGIS}
+
+    \datos[below=of app, tono=turquesa,
+           minimum width=4.2cm, minimum height=1.15cm,
+           font=\sffamily\scriptsize\bfseries]
+      {dC}{MODIS\\Serie histórica de NDVI}
+
+    \datos[below=of app, xshift=5cm, tono=turquesa,
+           minimum width=4.2cm, minimum height=1.15cm,
+           font=\sffamily\scriptsize\bfseries]
+      {dB}{NOAA OISST: Niño 1+2\\ICEN-IGP: fuente complementaria}
+
+    % ---------------------------------------------------------------
+    % A. Preparación del clasificador (rama independiente/preparatoria).
+    % ---------------------------------------------------------------
+    \bloque[below=of dA, numero=1, tono=morado]
+      {prep}{A. Preparación del clasificador}
+      {\textbf{1. Etiquetas:} interpretación de Sentinel-2/L2A y digitalización en QGIS de más de 300 polígonos agrícolas y no agrícolas en Lambayeque.\\
+       \textbf{2. Predictores:} 64 bandas de Satellite Embedding V1/ANUAL (AlphaEarth; periodo disponible consignado: 2017--2024).\\
+       \textbf{3. Muestras:} extracción de vectores y división por polígono: 70\% entrenamiento y 30\% validación.\\
+       \textbf{4. Modelo:} Random Forest de 200 árboles y dos clases.\\
+       \textbf{5. Evaluación:} exactitud global 94.32\% y Kappa 0.869.}
+
+    \bloque[below=of prep, tono=morado]
+      {resA}{Resultado A}
+      {Modelo entrenado en Lambayeque y aplicado a otros distritos costeros (p. ej., Chincha Baja), sin reentrenamiento. Genera la máscara de cobertura agrícola para el área de interés; la aplicación externa es demostrativa y no cuenta con validación local independiente.}
+
+    % ---------------------------------------------------------------
+    % C. Monitoreo de vegetación (el clasificador entra en la etapa 4).
+    % ---------------------------------------------------------------
+    \bloque[below=of dC, numero=2, tono=turquesa]
+      {c1}{1. Área y periodo de análisis}
+      {El usuario selecciona el distrito costero y el mes de análisis en la interfaz.}
+
+    \bloque[below=of c1, tono=turquesa]
+      {c2}{2. Imágenes satelitales históricas}
+      {Consulta de la colección MODIS empleada para obtener la serie NDVI durante el periodo de monitoreo consignado (2009--2024).}
+
+    \bloque[below=of c2, tono=turquesa]
+      {c3}{3. Cálculo de NDVI}
+      {Generación del NDVI para el mes seleccionado en cada año de la serie temporal.}
+
+    \bloque[below=of c3, tono=turquesa]
+      {c4}{4. Aplicación de máscara agrícola}
+      {Se restringe el análisis a la cobertura agrícola identificada por el clasificador en el área de interés.}
+
+    \bloque[below=of c4, tono=turquesa]
+      {c5}{5. Resumen espacial y temporal}
+      {Obtención del NDVI representativo para el distrito y mes de análisis en cada año. Resultado: serie histórica de NDVI sobre cobertura agrícola.}
+
+    % ---------------------------------------------------------------
+    % B. Indicador de anomalía TSM.
+    % La ventana es móvil: seis meses previos al mes seleccionado (m-6 a m-1).
+    % ICEN-IGP se presenta como rama complementaria, no como parte del
+    % promedio NOAA Niño 1+2.
+    % ---------------------------------------------------------------
+    \bloque[below=of dB, numero=3, tono=naranja]
+      {b1}{B. Indicador de anomalía TSM}
+      {\textbf{1. Fuente NOAA:} NOAA CDR OISST v02r01 en GEE; anomalías mensuales de TSM en Niño 1+2.\\
+       \textbf{2. Ventana móvil:} para el mes de análisis se toman los seis meses anteriores (m-6 a m-1).\\
+       \textbf{3. Valor representativo:} promedio de las seis anomalías mensuales.\\
+       \textbf{4. Serie/consulta:} asociación del valor con el año y mes seleccionados.\\
+       \textbf{Rama complementaria ICEN-IGP:} GitHub Actions y Python automatizan la descarga/procesamiento y publicación del ICEN como asset tabular en GEE; se utiliza como referencia oficial complementaria y puede presentar retraso respecto de NOAA.}
+
+    \bloque[below=of b1, tono=naranja]
+      {resB}{Resultado B}
+      {Valor representativo de anomalía TSM asociado al mes y año consultados; el ICEN-IGP se presenta como referencia complementaria.}
+
+    % ---------------------------------------------------------------
+    % Integración: recibe únicamente los resultados de C y B.
+    % ---------------------------------------------------------------
+    \bloque[below=of c5, tono=verde, ancho=14.2cm]
+      {integ}{INTEGRACIÓN Y PRODUCTOS EN LA APLICACIÓN}
+      {\textbf{Visualización espacial:} mapa de cobertura agrícola y área de interés del distrito costero seleccionado.\\
+       \textbf{Indicadores de temperatura del mar:} valor representativo NOAA Niño 1+2 (promedio móvil de seis meses) e ICEN-IGP como referencia complementaria.\\
+       \textbf{Monitoreo y comparación temporal:} serie de NDVI sobre cobertura agrícola y visualización comparativa con las anomalías NOAA. La comparación visual no implica, por sí sola, una correlación estadística.}
+
+    % ---------------------------------------------------------------
+    % Conexiones.
+    % ---------------------------------------------------------------
+    \flecha{app}{dC}
+    \flechaHV{app.south east}{dB.north}
+
+    % A: datos -> preparación -> resultado del clasificador.
+    \flecha{dA}{prep}
+    \flecha{prep}{resA}
+
+    % C: flujo de monitoreo; el clasificador entra directamente en C4.
+    \flecha{dC}{c1}
+    \flecha{c1}{c2}
+    \flecha{c2}{c3}
+    \flecha{c3}{c4}
+    \flechaHV{resA.east}{c4.west}
+    \flecha{c4}{c5}
+
+    % B: indicador de anomalía TSM.
+    \flecha{dB}{b1}
+    \flecha{b1}{resB}
+
+    % Solo C y B se integran como productos de la aplicación.
+    \flechaHV{c5.south}{integ.north west}
+    \flechaHV{resB.south}{integ.north east}
+
+    % ---------------------------------------------------------------
+    % Agrupaciones visuales.
+    % ---------------------------------------------------------------
+    \fase[tono=turquesa]{fuentes}{(dA)(dC)(dB)}{Fuentes de datos}
+    \fase[tono=morado]{faseA}{(prep)(resA)}{A. Preparación del clasificador}
+    \fase[tono=turquesa]{faseC}{(c1)(c2)(c3)(c4)(c5)}{C. Monitoreo de vegetación}
+    \fase[tono=naranja]{faseB}{(b1)(resB)}{B. Indicador de anomalía TSM}
+    \fase[tono=verde]{faseI}{(integ)}{Integración de productos}
+
+  \end{flujo}
+  \end{adjustbox}
+  \caption{Flujo metodológico general de la aplicación para el monitoreo de la cobertura agrícola y su relación con las anomalías de temperatura superficial del mar en la costa peruana. El periodo 2009--2024 comprende 16 años calendario si se consideran ambos extremos; debe verificarse el número efectivo de observaciones reportadas.}
+  \label{fig:flujo-general-aplicacion}
+\end{figure}

@@ -39,7 +39,7 @@
 \begin{multicols}{2}
   \section{Introducción}
 
-    La agricultura de precisión es una práctica que busca optimizar el uso de recursos y mejorar la productividad agrícola mediante el uso de tecnologías avanzadas. En los últimos años estas tecnologías son cada vez más accesibles y los recursos computacionales necesarios para calcular los productos de estas tecnologías son más libres de uso. Dentro de estos productos se encuentra la clasificación de cobertura agrícola, el registro de la dinámica de temperatura de la superficie del mar (TSM), los índices de vegetación, entre otros. Este estudio presenta una aplicación realizada sobre Google Earth Engine (GEE) que permite la integración de estos productos con el objetivo de monitorear históricamente la relación entre las anomalías de la TSM en la zona 1+2 ENSO y la respuesta de la cobertura agrícola en la costa peruana. Para esto se utiliza un clasificador Random Forest entrenado sobre vectores de Satellite Embedding V1/ANUAL (AlphaEarth Foundations) con etiquetas de cultivos agrícolas obtenidos a través de impagenes de satelitales (Sentinel-L2A) en la zona de Lambayeque-Perú. Este flujo reduce sustancialmente la dependencia de datos de campo y tiempos de procesamiento respecto a métodos tradicionales basado en pixeles. A partir de tal máscara se construyen series temporales del índice diferencial normalizado de vegetación (NDVI) y se relacionan con las anomalías de la TSM (NOAA) en la zona 1+2 ENSO medias de una ventana temporal de 6 meses previas al mes de análisis ofreciendo una perspectiva de tal comportamiento en los últimos 15 años. Una contribución central de este trabajo es un puente de interoperabilidad de datos que se implementa mediante Github Actions que ingesta de manera periódica y automatizada datos de fuentes externas (ICEN-IGP) Instituto Geofísico del Perú. La plataforma resultante permite el análisis a nivel distrital, bajo demanda y a través de una interfaz cartográfica interactiva ofreciendo de esta manera un marco replicable para el monitoreo climático-agrícola en entornos costeros con limitaciones en datos de campo y recursos computacionales.
+    La agricultura de precisión es una práctica que busca optimizar el uso de recursos y mejorar la productividad agrícola mediante el uso de tecnologías avanzadas. En los últimos años estas tecnologías son cada vez más accesibles y los recursos computacionales necesarios para calcular los productos de estas tecnologías son más libres de uso. Dentro de estos productos se encuentra la clasificación de cobertura agrícola, el registro de la dinámica de temperatura de la superficie del mar (TSM), los índices de vegetación, entre otros. Este estudio presenta una aplicación realizada sobre Google Earth Engine (GEE) que permite la integración de estos productos con el objetivo de monitorear históricamente la relación entre las anomalías de la TSM en la zona 1+2 ENSO y la respuesta de la cobertura agrícola en la costa peruana. Para esto se utiliza un clasificador Random Forest entrenado sobre vectores de Satellite Embedding V1/ANUAL (AlphaEarth Foundations) con etiquetas de cultivos agrícolas obtenidos a través de impagenes de satelitales (Sentinel-L2A) en la zona de Lambayeque-Perú. Este flujo reduce sustancialmente la dependencia de datos de campo y tiempos de procesamiento respecto a métodos tradicionales basado en pixeles. A partir de tal máscara se construyen series temporales del índice diferencial normalizado de vegetación (NDVI) y se relacionan con las anomalías de la TSM (NOAA) en la zona 1+2 ENSO medias de una ventana temporal de 6 meses previas al mes de análisis ofreciendo una perspectiva de tal comportamiento en los últimos 15 años. Una contribución central de este trabajo es un puente de interoperabilidad de datos que se implementa mediante Github Actions que ingesta de manera periódica y automatizada datos de fuentes externas (ICEN-IGP) Instituto Geofísico del Perú. La plataforma resultante permite el análisis a nivel distrital y bajo demanda.
 
     \begin{figure}[H]
       \centering
@@ -49,7 +49,7 @@
 
     \section{Materiales y Métodos}
 
-      El desarrollo de la aplicación, por sus características de integración de datos y análisis geoespacial, se estructura en partes independientes y modulares. Estas se integran para ofrecer una funcionalidad eficiente y robusta para el usuario. Además, facilitan el mantenimiento y la escalabilidad del código. A continuación, se describen los materiales necesarios para su desarrollo:
+      El desarrollo de la aplicación, por sus características de integración de datos y análisis geoespacial, se estructura en partes independientes y modulares. Estas se integran coherentemente para maximizar la eficiencia y robustez de solución además de facilitar el mantenimiento y la escalabilidad en términos del código. A continuación, se describen los materiales necesarios para su desarrollo:
 
       \begin{itemize}[leftmargin=*]
         \item \textbf{Google Earth Engine (GEE):} Plataforma de análisis geoespacial en la nube que permite el procesamiento de grandes cantidades de datos satelitales y geoespaciales. Se utiliza para desarrollar y alojar la aplicación, realizar el análisis de datos y generar visualizaciones interactivas.
@@ -59,80 +59,172 @@
         \item \textbf{Datos de anomalía TSM NOAA:} Anomalías de la temperatura superficial del mar (TSM) en la zona 1+2 ENSO obtenidos del dataset Optimum Interpolation Sea Surface Temperature en GEE (NOAA CDR OISST v02r01).
         \item \textbf{Datos de anomalía TSM ICEN:} Anomalías de la temperatura superficial del mar (TSM) en áreas costeras peruanas obtenidos del Índice Costero de El Niño (ICEN) del Instituto Geofísico del Perú (IGP) que se ingesta de manera automatizada mediante GitHub Actions como asset.
         \item \textbf{Random Forest:} Modelo de machine learning utilizado para la clasificación de la cobertura agrícola a partir de los vectores de Satellite Embedding V1/ANUAL (AlphaEarth Foundations). Ampliar la sustentación teórica y referenciar (citar).
-        \item \textbf{Satellite Embedding V1/ANUAL (AlphaEarth Foundations:)} Conjunto de vectores de embedding en Google Earth Engine con identificador de datos: \texttt{GOOGLE/SATELLITE\_EMBEDDING/V1/ANNUAL}, versión 1.1, provisto por Google Earth Engine y Google DeepMind. Representa características espectrales y temporales de imágenes satelitales caracterizadas en 64 bandas con resolución temporal continua y está disponible para el periodo \texttt{2017-01-01T00:00:00Z}--\texttt{2025-01-01T00:00:00Z}. Se utiliza como insumo para entrenar el clasificador Random Forest.
+        \item \textbf{AlphaEarth Foundations: V1/ANUAL} Conjunto de vectores de embedding en Google Earth Engine con identificador de datos: \texttt{GOOGLE/SATELLITE\_EMBEDDING/V1/ANNUAL}, versión 1.1, provisto por Google Earth Engine y Google DeepMind. Representa características espectrales y temporales de imágenes satelitales caracterizadas en 64 bandas con resolución temporal continua y está disponible para el periodo \texttt{2017-01-01T00:00:00Z}--\texttt{2025-01-01T00:00:00Z}. Se utiliza como insumo para entrenar el clasificador RF.
         \item \textbf{Etiquetas de entrenamiento:} Etiquetas digitalizadas manualmente en el software QGIS a partir de imágenes satelitales Sentinel-2/L2A con periodo de adquisición \textit{2024-01-01 al 2024-02-01} que identifican áreas de cultivos agrícolas en la zona de Lambayeque-Perú, utilizadas para entrenar el modelo de clasificación.
         \item \textbf{Índice NDVI:} Índice diferencial normalizado de vegetación calculado a partir de las imágenes satelitales para monitorear la dinámica de la cobertura agrícola.
       \end{itemize}
+\end{multicols}
 
+\input{components/introduccion/diagrama-flujo-general}
+
+\begin{multicols}{2}
     \subsection{Clasificación de la cobertura agrícola}
 
-      Para la clasificación de la cobertura agrícola se utiliza un modelo de Random Forest con 200 árboles de decisión entrenado sobre los vectores de Satellite Embedding V1/ANUAL (AlphaEarth Foundations) con etiquetas de cultivos agrícolas obtenidos a través de imágenes de satelitales (Sentinel-2/L2A) en la zona de Lambayeque-Perú. Se generaron más de 300 polígonos de muestra representativos y balanceados en dos clases: cobertura agrícola y no agrícola.
-      \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.45\textwidth]{assets/gee/etiquetas.png}
-        \caption{Máscara de cobertura agrícola realizada de manera manual mediante software QGIS a partir de imágenes satelitales Sentinel-2/L2A, se muestra la zona de Lambayeque-Perú con áreas etiquetadas como cultivos agrícolas y no agrícolas.}
-      \end{figure}
+        \subsubsection{Datos e insumos}
 
-      El modelo es entrenado con el 70\% de los polígonos de referencia y evaluado con el 30\% restante. La división se realizó a nivel de polígono y antes de la extracción de muestras espectrales con el fin de evitar fuga de datos por autocorrelación espacial, píxeles pertenecientes a un mismo polígono comparten características casi idénticas entre sí, por lo que una división a nivel de píxel permitiría que el modelo fuese evaluado con información redundante ya vista durante el entrenamiento, inflando artificialmente las métricas de desempeño. Con la división corregida por polígono se obtuvo la matriz de confusión mostrada en el Cuadro 2.
+        Para la clasificación de la cobertura agrícola se utilizaron
+        vectores de Satellite Embedding V1/ANUAL (AlphaEarth Foundations)
+        como variables de entrada del modelo. Las etiquetas de referencia
+        de las clases agrícola y no agrícola se obtuvieron mediante la
+        interpretación visual de imágenes satelitales Sentinel-2/L2A,
+        sobre las cuales se digitalizaron manualmente más de 300 polígonos
+        de muestra representativos y balanceados entre ambas clases.
 
-      \begin{table}[H]
-        \centering
-        \scriptsize
-        \setlength{\tabcolsep}{4pt}
-        \renewcommand{\arraystretch}{1.3}
-        \begin{tabular}{lcc}
-          \hline
-          & \textbf{Agrícola} & \textbf{No Agrícola} \\[2pt]
-          \hline
-          \textbf{Real: Agrícola}    & 3216 & 518    \\
-          \textbf{Real: No Agrícola} & 119   & 7352 \\
-          \hline
-        \end{tabular}
-        \caption{Matriz de confusión del modelo RF. División entrenamiento/validación realizada a nivel de polígono; evaluación calculada sobre n=11 205 píxeles de validación, provenientes de los polígonos no usados en entrenamiento. }
-        \label{tab:matriz-confusion}
-      \end{table}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.45\textwidth]{assets/gee/etiquetas.png}
+            \caption{Polígonos de referencia de cobertura agrícola y no
+            agrícola digitalizados manualmente en QGIS mediante la
+            interpretación de imágenes satelitales Sentinel-2/L2A,
+            correspondientes a la zona de Lambayeque, Perú.}
+            \label{fig:etiquetas}
+        \end{figure}
 
-      La precisión global obtenida fue de 94.32\%, con un coeficiente Kappa de 0.869, lo que indica un desempeño sustancial y confiable del modelo en la clasificación de cobertura agrícola (Cuadro 3).
+        \subsubsection{Modelo de clasificación}
 
-      \begin{table}[H]
-        \centering
-        \scriptsize
-        \setlength{\tabcolsep}{4pt}
-        \renewcommand{\arraystretch}{1.3}
-        \begin{tabular}{lccc}
-          \hline
-          \textbf{Clase} & \textbf{Usuario} & \textbf{Producto} & \textbf{F1-Score} \\
-          \hline
-          \textbf{Agrícola}     & 96.34\% & 86.13\% & 0.910 \\
-          \textbf{No agrícola}  & 93.42\% & 98.41\% & 0.958 \\
-          \hline
-        \end{tabular}
-        \caption{Métricas de desempeño del modelo RF por clase, calculadas a partir de la matriz de confusión. La precisión de usuario indica la confiabilidad de las predicciones positivas, mientras que la precisión de producto indica la proporción de píxeles reales correctamente clasificados. El F1-Score es la media armónica entre ambas métricas.}
-        \label{tab:metricas-desempeño}
-      \end{table}
+        Se implementó un algoritmo Random Forest (RF) configurado
+        con 200 árboles de decisión para distinguir las dos clases
+        de cobertura. El conjunto de polígonos de referencia se
+        dividió en un 70\% para entrenamiento y un 30\% para
+        validación. Esta separación se realizó a nivel de polígono,
+        antes de la extracción de muestras espectrales, con el
+        propósito de evitar que píxeles pertenecientes a un mismo
+        polígono fueran distribuidos entre ambos conjuntos.
 
-      Se observa una menor sensibilidad para la clase Cultivo (86.13\%), lo que sugiere que el modelo tiende a subestimar de forma conservadora la extensión real de cobertura agrícola, mientras que su precisión para dicha clase es alta (96.43\%), es decir, las predicciones positivas de cultivo son mayormente confiables.
+        Este procedimiento reduce el riesgo de fuga de información
+        asociado a la autocorrelación entre píxeles de una misma
+        muestra, que podría producir una sobreestimación del
+        desempeño del clasificador si la división se realizara
+        directamente a nivel de píxel.
 
-      Adicionalmente, se calcularon los errores de omisión y comisión por clase, métricas estándar en la evaluación de clasificaciones de cobertura de suelo en teledetección, las cuales complementan la información de la matriz de confusión (Cuadro 2).
+        \subsubsection{Herramientas de procesamiento}
 
-      \begin{table}[H]
-        \centering
-        \scriptsize
-        \setlength{\tabcolsep}{4pt}
-        \renewcommand{\arraystretch}{1.3}
-        \begin{tabular}{lcc}
-          \hline
-          \textbf{Clase} & \textbf{Error Omisión} & \textbf{Error Comisión} \\
-          \hline
-          \textbf{Agrícola}     & 13.87\% & 3.57\%  \\
-          \textbf{No agrícola}  & 6.58\%  & 1.59\%  \\
-          \hline
-        \end{tabular}
-        \caption{Errores de omisión y comisión por clase del modelo RF, explican la proporción de falsos negativos y falsos positivos respectivamente, complementando la información de la matriz de confusión. }
-        \label{tab:errores-omision-comision}
-      \end{table}
+        La digitalización de los polígonos de referencia se realizó
+        mediante QGIS, utilizando imágenes satelitales Sentinel-2/L2A
+        como referencia visual. Por su parte, Google Earth Engine
+        se utilizó para el procesamiento de los vectores de
+        Satellite Embedding, la extracción de muestras y la
+        implementación del modelo de clasificación y su evaluación.
 
-      El error de omisión más alto corresponde a la clase Cultivo (13.87\%), lo que indica que una proporción de los píxeles agrícolas reales no fue detectada por el modelo (falsos negativos), consistente lo observado para esta clase (86.13\%, Cuadro 3). En contraste, el error de comisión es bajo para ambas clases <4\%, indicando que las predicciones positivas del modelo son mayormente confiables.
+        \subsubsection{Evaluación del modelo}
+
+        El desempeño del clasificador se evaluó mediante una matriz
+        de confusión, calculada sobre los 11\,205 píxeles del conjunto
+        de validación, provenientes de los polígonos que no fueron
+        utilizados durante el entrenamiento. La matriz obtenida se
+        presenta en el Cuadro~\ref{tab:matriz-confusion}.
+
+        \begin{table}[H]
+            \centering
+            \scriptsize
+            \setlength{\tabcolsep}{4pt}
+            \renewcommand{\arraystretch}{1.3}
+            \begin{tabular}{lcc}
+                \hline
+                & \textbf{Agrícola} & \textbf{No agrícola} \\
+                \hline
+                \textbf{Real: Agrícola}    & 3216 & 518  \\
+                \textbf{Real: No agrícola} & 119  & 7352 \\
+                \hline
+            \end{tabular}
+            \caption{Matriz de confusión del modelo Random Forest.
+            Las filas representan las clases reales y las columnas
+            las clases predichas.}
+            \label{tab:matriz-confusion}
+        \end{table}
+
+        La exactitud global obtenida fue de 94.32\%, con un
+        coeficiente Kappa de 0.869, lo que evidencia un buen
+        desempeño del modelo en el conjunto de validación.
+
+        Las métricas de evaluación por clase, incluyendo la
+        precisión de usuario, la precisión de productor y el
+        F1-Score, se presentan en el Cuadro~\ref{tab:metricas-desempeno}.
+
+        \begin{table}[H]
+            \centering
+            \scriptsize
+            \setlength{\tabcolsep}{4pt}
+            \renewcommand{\arraystretch}{1.3}
+            \begin{tabular}{lccc}
+                \hline
+                \textbf{Clase} &
+                \textbf{P. Usuario} &
+                \textbf{P. Productor} &
+                \textbf{F1-Score} \\
+                \hline
+                \textbf{Agrícola}    & 96.43\% & 86.13\% & 0.910 \\
+                \textbf{No agrícola} & 93.42\% & 98.41\% & 0.958 \\
+                \hline
+            \end{tabular}
+            \caption{Métricas de desempeño del modelo Random Forest
+            por clase, calculadas a partir de la matriz de confusión.
+            La precisión de usuario representa la confiabilidad de
+            las clases predichas, mientras que la precisión de
+            productor expresa la proporción de elementos reales
+            correctamente clasificados. El F1-Score corresponde a
+            la media armónica de ambas métricas.}
+            \label{tab:metricas-desempeno}
+        \end{table}
+
+        Se observa una menor sensibilidad para la clase agrícola,
+        con una precisión de productor de 86.13\%, lo que indica
+        que una proporción de los píxeles agrícolas reales no fue
+        detectada por el modelo. En contraste, la precisión de
+        usuario de esta clase alcanza el 96.43\%, lo que indica
+        que la mayoría de los píxeles clasificados como agrícolas
+        corresponden efectivamente a dicha cobertura.
+
+        Adicionalmente, se calcularon los errores de omisión y
+        comisión por clase, los cuales permiten identificar los
+        tipos de error asociados a las predicciones del modelo.
+        Los resultados se presentan en el
+        Cuadro~\ref{tab:errores-omision-comision}.
+
+        \begin{table}[H]
+            \centering
+            \scriptsize
+            \setlength{\tabcolsep}{4pt}
+            \renewcommand{\arraystretch}{1.3}
+            \begin{tabular}{lcc}
+                \hline
+                \textbf{Clase} &
+                \textbf{Error de omisión} &
+                \textbf{Error de comisión} \\
+                \hline
+                \textbf{Agrícola}    & 13.87\% & 3.57\% \\
+                \textbf{No agrícola} & 1.59\%  & 6.58\% \\
+                \hline
+            \end{tabular}
+            \caption{Errores de omisión y comisión del modelo
+            Random Forest por clase. El error de omisión representa
+            la proporción de elementos reales de una clase que no
+            fueron identificados, mientras que el error de comisión
+            representa la proporción de elementos asignados a una
+            clase que pertenecen realmente a otra.}
+            \label{tab:errores-omision-comision}
+        \end{table}
+
+        El mayor error de omisión corresponde a la clase agrícola
+        (13.87\%), lo que indica que parte de los píxeles agrícolas
+        reales no fue identificada por el clasificador. Por otro
+        lado, el mayor error de comisión corresponde a la clase
+        no agrícola (6.58\%), mientras que para la clase agrícola
+        este error alcanza el 3.57\%. Estos resultados permiten
+        caracterizar el comportamiento del modelo e identificar
+        las principales limitaciones en la discriminación de
+        ambas clases.
+
 
       \subsection{Aplicación del modelo a otras zonas geográficas}
 
