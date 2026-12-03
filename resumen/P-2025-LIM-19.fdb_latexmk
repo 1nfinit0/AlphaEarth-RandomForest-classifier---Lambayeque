@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796276841.91412 "/home/tobi/Desktop/repos/AlphaEarth-RandomForest-classifier---Lambayeque/resumen/P-2025-LIM-19.tex" "P-2025-LIM-19.pdf" "P-2025-LIM-19" 1796276845.0944 0
+["pdflatex"] 1796311214.2814 "/home/tobi/Desktop/repos/AlphaEarth-RandomForest-classifier---Lambayeque/resumen/P-2025-LIM-19.tex" "P-2025-LIM-19.pdf" "P-2025-LIM-19" 1796311217.54644 0
   "/home/tobi/Desktop/repos/AlphaEarth-RandomForest-classifier---Lambayeque/resumen/P-2025-LIM-19.tex" 1796274401.13201 7655 c2897a2fe0d6e7567d5f46009b736c8f ""
   "/nix/store/5wy5afhjrlxp9wn35jvl4i9abm46sw7q-texlive-combined-2025/share/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1 5541473 64d285afd163cd881ca3c88abc542d02 ""
   "/nix/store/5wy5afhjrlxp9wn35jvl4i9abm46sw7q-texlive-combined-2025/share/texmf-var/web2c/pdftex/pdflatex.fmt" 1 3636999 ea0d2fecca7a178a0ec6d73938000519 ""
@@ -282,8 +282,8 @@
   "/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/xcolor/xcolor.sty" 1 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/xkeyval/xkeyval.sty" 1 5006 d7e899bb5d9717c7f214e9bc0284de7b ""
   "/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/xurl/xurl.sty" 1 4675 e4b8c405820368c2dfb03526e16d725a ""
-  "P-2025-LIM-19.aux" 1796276844.87551 8674 90792d6322c1f487165d85f5c5f36e79 "pdflatex"
-  "P-2025-LIM-19.out" 1796276844.87844 3183 88d06dbabfd6eda7ca4547d324dd8b17 "pdflatex"
+  "P-2025-LIM-19.aux" 1796311217.32751 8674 eb47078622a7ce83f42d85310752a95e "pdflatex"
+  "P-2025-LIM-19.out" 1796311217.32951 3183 88d06dbabfd6eda7ca4547d324dd8b17 "pdflatex"
   "P-2025-LIM-19.tex" 1796274401.13201 7655 c2897a2fe0d6e7567d5f46009b736c8f ""
   "assets/gee/anom.png" 1796228276.14815 76795 96cfbb4baf91969efcebc1a35ccdfd97 ""
   "assets/gee/anomTSM-NDVI.png" 1796228276.14951 83540 c2dfe3b876d49e76d1163c92a6989d26 ""
@@ -292,9 +292,9 @@
   "assets/gee/form.png" 1796228276.15015 8842 97bebdb1c5fcae8e3d5c14ff3a3642d3 ""
   "assets/gee/gee.png" 1796228276.15415 1157356 c2e14ac3e0f39c7226d376f594d0cac2 ""
   "assets/gee/mascara.png" 1796228276.15515 402831 40c9239fde98479d8a31519f0c80a703 ""
-  "components/introduccion/diagrama-flujo-general.tex" 1796276841.67036 8413 6e2f27813f188f2c66676f79ed3f9c40 ""
-  "components/introduccion/introduccion.tex" 1796275925.75558 24231 ede763247fda4cd254ec7268beb19063 ""
-  "flujograma.sty" 1796274362.85987 8587 b9d6995fa1e599ebef26eb389927ccfa ""
+  "components/introduccion/diagrama-flujo-general.tex" 1796311212.88054 7402 226c03e2bbf7cb0cdc9c8595915b2272 ""
+  "components/introduccion/introduccion.tex" 1796310812.88539 24231 ede763247fda4cd254ec7268beb19063 ""
+  "flujograma.sty" 1796310810.25358 8581 89cd0de0e971600e04d8841a65cb1012 ""
   (generated)
   "P-2025-LIM-19.aux"
   "P-2025-LIM-19.log"

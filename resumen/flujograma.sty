@@ -36,7 +36,7 @@
 \def\fb@tono{fb-azul}
 \def\fb@num{}
 \def\fb@shape{none}
-\def\fb@ancho{4.8cm}          % ancho de los bloques
+\def\fb@ancho{5.1cm}          % ancho de los bloques
 \def\fb@radio{3pt}            % radio de esquinas
 \def\fb@borde{0.8pt}          % grosor del borde
 \def\fb@sombra{drop fuzzy shadow=black!35}
@@ -93,8 +93,8 @@
     colframe=\fb@tono!85!black, colback=\fb@tono!7, colbacktitle=\fb@tono,
     coltitle=white, fonttitle=\bfseries\sffamily\small,
     fontupper=\sffamily\footnotesize, halign=flush left,
-    title={\hyphenpenalty=10000\exhyphenpenalty=10000 \fb@titulo{#1}}, toptitle=1.2mm, bottomtitle=1.2mm,
-    left=2.5mm, right=2.5mm, top=1.8mm, bottom=1.8mm,
+    title={\hyphenpenalty=10000\exhyphenpenalty=10000 \fb@titulo{#1}}, toptitle=1.2mm, bottomtitle=1mm,
+    left=2.5mm, right=2.5mm, top=1mm, bottom=1mm,
     fb sombra]
   #2
   \end{tcolorbox}}
@@ -117,13 +117,13 @@
   numero/.store in=\fb@num,
   pos etiqueta/.store in=\fb@lpos,
   %
-  flujo base/.style={node distance=9mm and 12mm,
+  flujo base/.style={node distance=9mm and 10mm,
     every node/.style={font=\sffamily\small}, line cap=round, line join=round},
   %
   bloque/.style={inner sep=0pt, outer sep=0pt, numero={}},
   %
   terminal/.style={rounded rectangle, rounded rectangle arc length=180,
-    minimum height=9mm, minimum width=3cm, inner xsep=6mm, align=center,
+    minimum height=9mm, minimum width=3cm, inner xsep=4mm, align=center,
     font=\bfseries\sffamily\small, text=white, line width=\fb@borde,
     fb shape=terminal, fb apply},
   %
@@ -142,7 +142,7 @@
     font=\sffamily\small\bfseries, line width=\fb@borde,
     fb shape=suave, fb apply},
   %
-  fase/.style={rounded corners=6pt, dashed, inner sep=4mm,
+  fase/.style={rounded corners=6pt, dashed, inner sep=3mm,
     line width=0.8pt,
     fb shape=fase, fb apply},
   fase titulo/.style={anchor=south west, inner xsep=7pt, inner ysep=3pt,

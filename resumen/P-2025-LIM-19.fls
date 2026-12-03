@@ -469,11 +469,11 @@ INPUT ./components/introduccion/diagrama-flujo-general.tex
 INPUT ./components/introduccion/diagrama-flujo-general.tex
 INPUT components/introduccion/diagrama-flujo-general.tex
 INPUT /nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/tfm/jknappen/ec/ecss1095.tfm
-INPUT /nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/tfm/jknappen/ec/ecss0800.tfm
-INPUT /nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/tfm/jknappen/ec/ecsx0800.tfm
+INPUT /nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/tfm/jknappen/ec/ecss1000.tfm
 INPUT /nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/tfm/jknappen/ec/ecsx1000.tfm
 INPUT /nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/tfm/jknappen/ec/ecss0900.tfm
-INPUT /nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/tfm/jknappen/ec/ecss1000.tfm
+INPUT /nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/tfm/jknappen/ec/ecss0800.tfm
+INPUT /nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/tfm/jknappen/ec/ecsx0800.tfm
 INPUT /nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/tfm/jknappen/ec/ecsx0900.tfm
 INPUT /nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/tfm/jknappen/ec/ecrm0900.tfm
 INPUT /nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/tfm/public/eulervm/zeurm10.tfm
