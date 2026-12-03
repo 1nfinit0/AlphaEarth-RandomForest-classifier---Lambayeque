@@ -49,6 +49,11 @@
 \usepackage{tocbibind}
 \usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue!50!black]{hyperref} % Enlaces sobrios: negro en referencias internas, azul oscuro en URLs
 \usepackage{xurl}               % Permite cortar URLs en cualquier carácter (cargar después de hyperref)
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa]{biblatex}
+\AtEveryBibitem{\clearfield{keywords}\clearfield{file}\clearfield{abstract}}
+\addbibresource{refs.bib}
+\renewcommand*{\bibfont}{\small}
 
 %===============================
 %
@@ -170,4 +175,13 @@
 \thispagestyle{empty}
 
 \input{components/introduccion/introduccion}
+
+\newpage
+\begin{multicols}{2}
+\begingroup
+\small
+\printbibliography
+\endgroup
+\end{multicols}
+
 \end{document}

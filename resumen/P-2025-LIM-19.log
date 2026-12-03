@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  3 DEC 2026 10:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  3 DEC 2026 13:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -843,35 +843,306 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 28
 \Hy@SectionHShift=\skip110
 ) (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/xurl/xurl.sty
 Package: xurl 2022/01/09 v 0.10 modify URL breaks
-) (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/l3backend/l3backend-pdftex.def
+) (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/csquotes/csquotes.sty
+Package: csquotes 2024-04-04 v5.2o context-sensitive quotations (JAW)
+\csq@reset=\count369
+\csq@gtype=\count370
+\csq@glevel=\count371
+\csq@qlevel=\count372
+\csq@maxlvl=\count373
+\csq@tshold=\count374
+\csq@ltx@everypar=\toks57
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/csquotes/csquotes.def
+File: csquotes.def 2024-04-04 v5.2o csquotes generic definitions (JAW)
+)
+Package csquotes Info: Trying to load configuration file 'csquotes.cfg'...
+Package csquotes Info: ... configuration file loaded successfully.
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/csquotes/csquotes.cfg
+File: csquotes.cfg 
+)) (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/biblatex/biblatex.sty
+Package: biblatex 2025/07/10 v3.21 programmable bibliographies (PK/MW)
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/logreq/logreq.sty
+Package: logreq 2010/08/04 v1.0 xml request logger
+\lrq@indent=\count375
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/logreq/logreq.def
+File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
+)) (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/base/ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+\c@tabx@nest=\count376
+\c@listtotal=\count377
+\c@listcount=\count378
+\c@liststart=\count379
+\c@liststop=\count380
+\c@citecount=\count381
+\c@citetotal=\count382
+\c@multicitecount=\count383
+\c@multicitetotal=\count384
+\c@instcount=\count385
+\c@maxnames=\count386
+\c@minnames=\count387
+\c@maxitems=\count388
+\c@minitems=\count389
+\c@citecounter=\count390
+\c@maxcitecounter=\count391
+\c@savedcitecounter=\count392
+\c@uniquelist=\count393
+\c@uniquename=\count394
+\c@refsection=\count395
+\c@refsegment=\count396
+\c@maxextratitle=\count397
+\c@maxextratitleyear=\count398
+\c@maxextraname=\count399
+\c@maxextradate=\count400
+\c@maxextraalpha=\count401
+\c@abbrvpenalty=\count402
+\c@highnamepenalty=\count403
+\c@lownamepenalty=\count404
+\c@maxparens=\count405
+\c@parenlevel=\count406
+\blx@tempcnta=\count407
+\blx@tempcntb=\count408
+\blx@tempcntc=\count409
+\c@blx@maxsection=\count410
+\blx@maxsegment@0=\count411
+\blx@notetype=\count412
+\blx@parenlevel@text=\count413
+\blx@parenlevel@foot=\count414
+\blx@sectionciteorder@0=\count415
+\blx@sectionciteorderinternal@0=\count416
+\blx@entrysetcounter=\count417
+\blx@biblioinstance=\count418
+\labelnumberwidth=\skip111
+\labelalphawidth=\skip112
+\biblabelsep=\skip113
+\bibitemsep=\skip114
+\bibnamesep=\skip115
+\bibinitsep=\skip116
+\bibparsep=\skip117
+\bibhang=\skip118
+\blx@bcfin=\read5
+\blx@bcfout=\write4
+\blx@langwohyphens=\language91
+\c@mincomprange=\count419
+\c@maxcomprange=\count420
+\c@mincompwidth=\count421
+Package biblatex Info: Trying to load biblatex default data model...
+Package biblatex Info: ... file 'blx-dm.def' found.
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/biblatex/blx-dm.def
+File: blx-dm.def 2025/07/10 v3.21 biblatex datamodel (PK/MW)
+)
+Package biblatex Info: Trying to load biblatex style data model...
+Package biblatex Info: ... file 'apa.dbx' found.
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/biblatex-apa/apa.dbx
+File: apa.dbx 2025/08/27 v9.20 APA biblatex style data model
+)
+Package biblatex Info: Trying to load biblatex custom data model...
+Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
+\c@afterword=\count422
+\c@savedafterword=\count423
+\c@annotator=\count424
+\c@savedannotator=\count425
+\c@author=\count426
+\c@savedauthor=\count427
+\c@bookauthor=\count428
+\c@savedbookauthor=\count429
+\c@commentator=\count430
+\c@savedcommentator=\count431
+\c@editor=\count432
+\c@savededitor=\count433
+\c@editora=\count434
+\c@savededitora=\count435
+\c@editorb=\count436
+\c@savededitorb=\count437
+\c@editorc=\count438
+\c@savededitorc=\count439
+\c@foreword=\count440
+\c@savedforeword=\count441
+\c@holder=\count442
+\c@savedholder=\count443
+\c@introduction=\count444
+\c@savedintroduction=\count445
+\c@namea=\count446
+\c@savednamea=\count447
+\c@nameb=\count448
+\c@savednameb=\count449
+\c@namec=\count450
+\c@savednamec=\count451
+\c@translator=\count452
+\c@savedtranslator=\count453
+\c@shortauthor=\count454
+\c@savedshortauthor=\count455
+\c@shorteditor=\count456
+\c@savedshorteditor=\count457
+\c@narrator=\count458
+\c@savednarrator=\count459
+\c@execproducer=\count460
+\c@savedexecproducer=\count461
+\c@execdirector=\count462
+\c@savedexecdirector=\count463
+\c@with=\count464
+\c@savedwith=\count465
+\c@labelname=\count466
+\c@savedlabelname=\count467
+\c@institution=\count468
+\c@savedinstitution=\count469
+\c@lista=\count470
+\c@savedlista=\count471
+\c@listb=\count472
+\c@savedlistb=\count473
+\c@listc=\count474
+\c@savedlistc=\count475
+\c@listd=\count476
+\c@savedlistd=\count477
+\c@liste=\count478
+\c@savedliste=\count479
+\c@listf=\count480
+\c@savedlistf=\count481
+\c@location=\count482
+\c@savedlocation=\count483
+\c@organization=\count484
+\c@savedorganization=\count485
+\c@origlocation=\count486
+\c@savedoriglocation=\count487
+\c@origpublisher=\count488
+\c@savedorigpublisher=\count489
+\c@publisher=\count490
+\c@savedpublisher=\count491
+\c@language=\count492
+\c@savedlanguage=\count493
+\c@origlanguage=\count494
+\c@savedoriglanguage=\count495
+\c@citation=\count496
+\c@savedcitation=\count497
+\c@pageref=\count498
+\c@savedpageref=\count499
+\shorthandwidth=\skip119
+\shortjournalwidth=\skip120
+\shortserieswidth=\skip121
+\shorttitlewidth=\skip122
+\shortauthorwidth=\skip123
+\shorteditorwidth=\skip124
+\locallabelnumberwidth=\skip125
+\locallabelalphawidth=\skip126
+\localshorthandwidth=\skip127
+\localshortjournalwidth=\skip128
+\localshortserieswidth=\skip129
+\localshorttitlewidth=\skip130
+\localshortauthorwidth=\skip131
+\localshorteditorwidth=\skip132
+Package biblatex Info: Trying to load compatibility code...
+Package biblatex Info: ... file 'blx-compat.def' found.
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/biblatex/blx-compat.def
+File: blx-compat.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
+)
+Package biblatex Info: Trying to load generic definitions...
+Package biblatex Info: ... file 'biblatex.def' found.
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/biblatex/biblatex.def
+File: biblatex.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
+\c@textcitecount=\count500
+\c@textcitetotal=\count501
+\c@textcitemaxnames=\count502
+\c@biburlbigbreakpenalty=\count503
+\c@biburlbreakpenalty=\count504
+\c@biburlnumpenalty=\count505
+\c@biburlucpenalty=\count506
+\c@biburllcpenalty=\count507
+\biburlbigskip=\muskip19
+\biburlnumskip=\muskip20
+\biburlucskip=\muskip21
+\biburllcskip=\muskip22
+\c@smartand=\count508
+)
+Package biblatex Info: Trying to load bibliography style 'apa'...
+Package biblatex Info: ... file 'apa.bbx' found.
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/biblatex-apa/apa.bbx
+File: apa.bbx 2025/08/27 v9.20 APA biblatex references style
+Package biblatex Info: Trying to load bibliography style 'standard'...
+Package biblatex Info: ... file 'standard.bbx' found.
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/biblatex/bbx/standard.bbx
+File: standard.bbx 2025/07/10 v3.21 biblatex bibliography style (PK/MW)
+\c@bbx:relatedcount=\count509
+\c@bbx:relatedtotal=\count510
+)
+Package biblatex Info: Delimiter 'nameyeardelim' in context 'bib' already defined, overwriting.
+Package biblatex Info: Delimiter 'nameyeardelim' in context 'biblist' already defined, overwriting.
+Package biblatex Info: Delimiter 'nonameyeardelim' in context 'bib' already defined, overwriting.
+Package biblatex Info: Delimiter 'nonameyeardelim' in context 'biblist' already defined, overwriting.
+)
+Package biblatex Info: Trying to load citation style 'apa'...
+Package biblatex Info: ... file 'apa.cbx' found.
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/biblatex-apa/apa.cbx
+File: apa.cbx 2025/08/27 v9.20 APA biblatex citation style
+Package biblatex Info: Delimiter 'nameyeardelim' in context '' already defined, overwriting.
+Package biblatex Info: Delimiter 'andothersdelim' in context '' already defined, overwriting.
+Package biblatex Info: Redefining '\fullcite'.
+Package biblatex Info: Redefining '\citeauthor'.
+Package biblatex Info: Redefining '\citeyear'.
+Package biblatex Info: Redefining '\cite'.
+Package biblatex Info: Redefining '\cites'.
+Package biblatex Info: Redefining '\parencite'.
+Package biblatex Info: Redefining '\parencites'.
+Package biblatex Info: Redefining '\footcite'.
+Package biblatex Info: Redefining '\footcites'.
+Package biblatex Info: Redefining '\footcitetext'.
+Package biblatex Info: Redefining '\footcitetexts'.
+Package biblatex Info: Redefining '\smartcite'.
+Package biblatex Info: Redefining '\smartcites'.
+Package biblatex Info: Redefining '\textcite'.
+Package biblatex Info: Redefining '\textcites'.
+)
+Package biblatex Info: Trying to load configuration file...
+Package biblatex Info: ... file 'biblatex.cfg' found.
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/biblatex/biblatex.cfg
+File: biblatex.cfg 
+)
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Document encoding is UTF8 ....
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2026-01-19 L3 programming layer (loader) 
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count369
-) (./P-2025-LIM-19.aux
-LaTeX Info: Redefining \. on input line 12.
-LaTeX Info: Redefining \% on input line 12.
+\l__color_backend_stack_int=\count511
+))
+Package biblatex Info: ... and expl3
+(biblatex)             2026-01-19 L3 programming layer (loader) 
+(biblatex)             is new enough (at least 2020/04/06),
+(biblatex)             setting 'casechanger=expl3'.
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/biblatex/blx-case-expl3.sty (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/l3packages/xparse/xparse.sty
+Package: xparse 2025-10-09 L3 Experimental document command parser
+)
+Package: blx-case-expl3 2025/07/10 v3.21 expl3 case changing code for biblatex
+))
+Package csquotes Info: Checking for multilingual support...
+Package csquotes Info: ... found 'babel' package.
+Package csquotes Info: Adjusting default style.
+Package csquotes Info: Redefining alias 'default' -> 'spanish'.
+ (./P-2025-LIM-19.aux
+LaTeX Info: Redefining \. on input line 16.
+LaTeX Info: Redefining \% on input line 16.
 Package babel Info: 'spanish' activates 'spanish' shorthands.
-(babel)             Reported on input line 12.
+(babel)             Reported on input line 16.
 )
 \openout1 = `P-2025-LIM-19.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 158.
-LaTeX Font Info:    ... okay on input line 158.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 158.
-LaTeX Font Info:    ... okay on input line 158.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 158.
-LaTeX Font Info:    ... okay on input line 158.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 158.
-LaTeX Font Info:    ... okay on input line 158.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 158.
-LaTeX Font Info:    ... okay on input line 158.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 158.
-LaTeX Font Info:    ... okay on input line 158.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 158.
-LaTeX Font Info:    ... okay on input line 158.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 158.
-LaTeX Font Info:    ... okay on input line 158.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 158.
-LaTeX Font Info:    ... okay on input line 158.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 163.
+LaTeX Font Info:    ... okay on input line 163.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 163.
+LaTeX Font Info:    ... okay on input line 163.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 163.
+LaTeX Font Info:    ... okay on input line 163.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 163.
+LaTeX Font Info:    ... okay on input line 163.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 163.
+LaTeX Font Info:    ... okay on input line 163.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 163.
+LaTeX Font Info:    ... okay on input line 163.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 163.
+LaTeX Font Info:    ... okay on input line 163.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 163.
+LaTeX Font Info:    ... okay on input line 163.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 163.
+LaTeX Font Info:    ... okay on input line 163.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -907,18 +1178,18 @@ LaTeX Font Info:    ... okay on input line 158.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \. on input line 158.
-LaTeX Info: Redefining \% on input line 158.
+LaTeX Info: Redefining \. on input line 163.
+LaTeX Info: Redefining \% on input line 163.
 Package microtype Info: Patching varwidth to enable character protrusion.
 \MT@vwid@leftmargin=\dimen338
 \MT@vwid@rightmargin=\dimen339
-LaTeX Info: Redefining \microtypecontext on input line 158.
-Package microtype Info: Applying patch `item' on input line 158.
-Package microtype Info: Applying patch `toc' on input line 158.
-Package microtype Info: Applying patch `eqnum' on input line 158.
-Package microtype Info: Applying patch `footnote' on input line 158.
-Package microtype Info: Applying patch `verbatim' on input line 158.
-LaTeX Info: Redefining \microtypesetup on input line 158.
+LaTeX Info: Redefining \microtypecontext on input line 163.
+Package microtype Info: Applying patch `item' on input line 163.
+Package microtype Info: Applying patch `toc' on input line 163.
+Package microtype Info: Applying patch `eqnum' on input line 163.
+Package microtype Info: Applying patch `footnote' on input line 163.
+Package microtype Info: Applying patch `verbatim' on input line 163.
+LaTeX Info: Redefining \microtypesetup on input line 163.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -933,17 +1204,17 @@ Package microtype Info: No adjustment of character kerning.
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 ) (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count370
+\scratchcounter=\count512
 \scratchdimen=\dimen340
 \scratchbox=\box134
-\nofMPsegments=\count371
-\nofMParguments=\count372
-\everyMPshowfont=\toks57
-\MPscratchCnt=\count373
+\nofMPsegments=\count513
+\nofMParguments=\count514
+\everyMPshowfont=\toks58
+\MPscratchCnt=\count515
 \MPscratchDim=\dimen341
-\MPnumerator=\count374
-\makeMPintoPDFobject=\count375
-\everyMPtoPDFconversion=\toks58
+\MPnumerator=\count516
+\makeMPintoPDFobject=\count517
+\everyMPtoPDFconversion=\toks59
 ) (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
@@ -956,11 +1227,35 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 158.
+Package hyperref Info: Link coloring ON on input line 163.
 (./P-2025-LIM-19.out) (./P-2025-LIM-19.out)
-\@outlinefile=\write4
-\openout4 = `P-2025-LIM-19.out'.
+\@outlinefile=\write5
+\openout5 = `P-2025-LIM-19.out'.
 
+Package biblatex Info: Trying to load language 'spanish' -> 'spanish-apa'...
+Package biblatex Info: ... file 'spanish-apa.lbx' found.
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/biblatex-apa/spanish-apa.lbx
+File: spanish-apa.lbx 2025/08/27 v9.20 APA biblatex localisation
+Package biblatex Info: Trying to load language 'spanish'...
+Package biblatex Info: ... file 'spanish.lbx' found.
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/biblatex/lbx/spanish.lbx
+File: spanish.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
+)
+Package biblatex Info: Trying to load language 'spanish'...
+Package biblatex Info: ... file 'spanish.lbx' found.
+ (/nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/tex/latex/biblatex/lbx/spanish.lbx
+File: spanish.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
+))
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Automatic encoding selection.
+(biblatex)             Assuming data encoding 'utf8'.
+\openout4 = `P-2025-LIM-19.bcf'.
+
+Package biblatex Info: Trying to load bibliographic data...
+Package biblatex Info: ... file 'P-2025-LIM-19.bbl' found.
+ (./P-2025-LIM-19.bbl)
+Package biblatex Info: Reference section=0 on input line 163.
+Package biblatex Info: Reference segment=0 on input line 163.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
@@ -992,13 +1287,16 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 File: assets/gee/gee.png Graphic file (type png)
 <use assets/gee/gee.png>
 Package pdftex.def Info: assets/gee/gee.png  used on input line 46.
-(pdftex.def)             Requested size: 217.66211pt x 196.32968pt.
+(pdftex.def)             Requested size: 193.47578pt x 174.51358pt.
 
 Underfull \hbox (badness 10000) in paragraph at lines 62--63
 \T1/cmtt/m/n/10.95 GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL\T1/cmr/m/n/10.95 (+20) ,
  []
 
-[2 <./assets/gee/gee.png (PNG copy)>] (./components/introduccion/diagrama-flujo-general.tex
+
+Overfull \vbox (2.04123pt too high) has occurred while \output is active []
+
+ [2 <./assets/gee/gee.png (PNG copy)>] (./components/introduccion/diagrama-flujo-general.tex
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmss' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
@@ -1012,42 +1310,43 @@ Underfull \hbox (badness 10000) in paragraph at lines 53--53
 Overfull \vbox (8.1433pt too high) has occurred while \output is active []
 
  [3]
-<assets/gee/etiquetas.png, id=105, 525.965pt x 274.02374pt>
+<assets/gee/etiquetas.png, id=108, 525.965pt x 274.02374pt>
 File: assets/gee/etiquetas.png Graphic file (type png)
 <use assets/gee/etiquetas.png>
 Package pdftex.def Info: assets/gee/etiquetas.png  used on input line 85.
 (pdftex.def)             Requested size: 217.66211pt x 113.39995pt.
  [4 <./assets/gee/etiquetas.png (PNG copy)>]
-<assets/gee/mascara.png, id=118, 902.37125pt x 612.2875pt>
+<assets/gee/mascara.png, id=121, 902.37125pt x 612.2875pt>
 File: assets/gee/mascara.png Graphic file (type png)
 <use assets/gee/mascara.png>
 Package pdftex.def Info: assets/gee/mascara.png  used on input line 235.
 (pdftex.def)             Requested size: 217.66211pt x 147.69008pt.
-<assets/gee/anomTSM-NDVI.png, id=119, 1736.4875pt x 841.1425pt>
+<assets/gee/anomTSM-NDVI.png, id=122, 1736.4875pt x 841.1425pt>
 File: assets/gee/anomTSM-NDVI.png Graphic file (type png)
 <use assets/gee/anomTSM-NDVI.png>
 Package pdftex.def Info: assets/gee/anomTSM-NDVI.png  used on input line 245.
 (pdftex.def)             Requested size: 217.66211pt x 105.42491pt.
  [5 <./assets/gee/mascara.png (PNG copy)> <./assets/gee/anomTSM-NDVI.png (PNG copy)>]
-<assets/gee/anom.png, id=126, 1598.97375pt x 747.79375pt>
+<assets/gee/anom.png, id=129, 1598.97375pt x 747.79375pt>
 File: assets/gee/anom.png Graphic file (type png)
 <use assets/gee/anom.png>
 Package pdftex.def Info: assets/gee/anom.png  used on input line 261.
 (pdftex.def)             Requested size: 217.66211pt x 101.79216pt.
-<assets/gee/descripcion.png, id=127, 477.785pt x 302.12875pt>
+<assets/gee/descripcion.png, id=130, 477.785pt x 302.12875pt>
 File: assets/gee/descripcion.png Graphic file (type png)
 <use assets/gee/descripcion.png>
 Package pdftex.def Info: assets/gee/descripcion.png  used on input line 279.
 (pdftex.def)             Requested size: 217.66211pt x 137.63936pt.
  [6 <./assets/gee/anom.png (PNG copy)>]
-<assets/gee/form.png, id=133, 476.78125pt x 146.5475pt>
+<assets/gee/form.png, id=136, 476.78125pt x 146.5475pt>
 File: assets/gee/form.png Graphic file (type png)
 <use assets/gee/form.png>
 Package pdftex.def Info: assets/gee/form.png  used on input line 289.
 (pdftex.def)             Requested size: 217.66211pt x 66.90282pt.
-) [7 <./assets/gee/descripcion.png (PNG copy)> <./assets/gee/form.png (PNG copy)>] (./P-2025-LIM-19.aux
-LaTeX Info: Redefining \. on input line 12.
-LaTeX Info: Redefining \% on input line 12.
+) [7 <./assets/gee/descripcion.png (PNG copy)> <./assets/gee/form.png (PNG copy)>] [8] (./P-2025-LIM-19.aux
+LaTeX Info: Redefining \sptext on input line 16.
+LaTeX Info: Redefining \. on input line 16.
+LaTeX Info: Redefining \% on input line 16.
 )
  ***********
 LaTeX2e <2025-11-01>
@@ -1055,20 +1354,23 @@ L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `P-2025-LIM-19.out' has not changed.
 (rerunfilecheck)             Checksum: 88D06DBABFD6EDA7CA4547D324DD8B17;3183.
+Package logreq Info: Writing requests to 'P-2025-LIM-19.run.xml'.
+\openout1 = `P-2025-LIM-19.run.xml'.
+
  ) 
 Here is how much of TeX's memory you used:
- 43914 strings out of 467533
- 1020600 string characters out of 5398125
- 1713006 words of memory out of 5000000
- 71857 multiletter control sequences out of 15000+600000
- 661920 words of font info for 210 fonts, out of 8000000 for 9000
+ 52375 strings out of 467533
+ 1193147 string characters out of 5398125
+ 2336667 words of memory out of 5000000
+ 80227 multiletter control sequences out of 15000+600000
+ 665914 words of font info for 229 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 102i,15n,107p,2084b,1844s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfbi1095.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfbx0800.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfbx1000.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfbx1095.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfbx1200.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfbx1440.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfrm0800.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfrm1000.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfrm1095.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfss0900.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfsx0800.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfsx0900.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfsx1000.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfti1000.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfti1095.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sftt0800.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on P-2025-LIM-19.pdf (7 pages, 2553905 bytes).
+ 102i,15n,107p,2359b,2905s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfbi1095.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfbx0800.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfbx1000.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfbx1095.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfbx1200.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfbx1440.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfrm0800.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfrm1000.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfrm1095.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfss0900.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfsx0800.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfsx0900.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfsx1000.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfti1000.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sfti1095.pfb></nix/store/7l5j4bssdra1lws101cha60fg5l2jli7-texlive-combined-2025-texmfdist/fonts/type1/public/cm-super/sftt1095.pfb>
+Output written on P-2025-LIM-19.pdf (8 pages, 2532003 bytes).
 PDF statistics:
- 223 PDF objects out of 1000 (max. 8388607)
- 171 compressed objects within 2 object streams
- 35 named destinations out of 1000 (max. 500000)
- 50344 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 233 PDF objects out of 1000 (max. 8388607)
+ 182 compressed objects within 2 object streams
+ 38 named destinations out of 1000 (max. 500000)
+ 51880 words of extra memory for PDF output out of 61914 (max. 10000000)
 

@@ -1,0 +1,181 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{apa/apasortcite//global/global/global}
+    \entry{Breiman2001}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=132b7100417675d55d5d4d8b244f7a34}{%
+           family={Breiman},
+           familyi={B\bibinitperiod},
+           given={Leo},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{fullhash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{fullhashraw}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{bibnamehash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{authorbibnamehash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{authornamehash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{authorfullhash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{authorfullhashraw}{132b7100417675d55d5d4d8b244f7a34}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Random forests are a combination of tree predictors such that each tree depends on the values of a random vector sampled independently and with the same distribution for all trees in the forest. The generalization error for forests converges a.s. to a limit as the number of trees in the forest becomes large. The generalization error of a forest of tree classifiers depends on the strength of the individual trees in the forest and the correlation between them. Using a random selection of features to split each node yields error rates that compare favorably to Adaboost (Y. Freund & R. Schapire, Machine Learning: Proceedings of the Thirteenth International conference, * * *, 148-156), but are more robust with respect to noise. Internal estimates monitor error, strength, and correlation and these are used to show the response to increasing the number of features used in the splitting. Internal estimates are also used to measure variable importance. These ideas are also applicable to regression.}
+      \field{issn}{08856125}
+      \field{journaltitle}{Machine Learning}
+      \field{month}{10}
+      \field{title}{Random forests}
+      \field{volume}{45}
+      \field{year}{2001}
+      \field{pages}{5\bibrangedash 32}
+      \range{pages}{28}
+      \verb{doi}
+      \verb 10.1023/A:1010933404324
+      \endverb
+    \endentry
+    \entry{ChangCahngFung2014}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=98822269746de12469537c47da0c45a0}{%
+           family={Fung},
+           familyi={F\bibinitperiod},
+           given={Juan\bibnamedelimb Carlos\bibnamedelimb Chang\bibnamedelima Cahng},
+           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod\bibinitdelim C\bibinitperiod\bibinitdelim C\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Universidad Nacional Agraria la Molina}%
+      }
+      \strng{namehash}{98822269746de12469537c47da0c45a0}
+      \strng{fullhash}{98822269746de12469537c47da0c45a0}
+      \strng{fullhashraw}{98822269746de12469537c47da0c45a0}
+      \strng{bibnamehash}{98822269746de12469537c47da0c45a0}
+      \strng{authorbibnamehash}{98822269746de12469537c47da0c45a0}
+      \strng{authornamehash}{98822269746de12469537c47da0c45a0}
+      \strng{authorfullhash}{98822269746de12469537c47da0c45a0}
+      \strng{authorfullhashraw}{98822269746de12469537c47da0c45a0}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Se ha buscado una relación entre las anomalías de temperatura de la superficie del mar en el Atlántico tropical y la precipitación en la estación húmeda (octubre-marzo) del valle del Mantaro.}
+      \field{issn}{0255-0407}
+      \field{journaltitle}{Anales Científicos}
+      \field{month}{12}
+      \field{title}{La precipitación en el Valle del Mantaro y las anomalías de temperatura del Océano Atlántico Tropical}
+      \field{volume}{75}
+      \field{year}{2014}
+      \field{pages}{321}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.21704/ac.v75i2.970
+      \endverb
+    \endentry
+  \enddatalist
+  \datalist[entry]{apa/global//global/global/global}
+    \entry{Breiman2001}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=132b7100417675d55d5d4d8b244f7a34}{%
+           family={Breiman},
+           familyi={B\bibinitperiod},
+           given={Leo},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{fullhash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{fullhashraw}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{bibnamehash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{authorbibnamehash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{authornamehash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{authorfullhash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{authorfullhashraw}{132b7100417675d55d5d4d8b244f7a34}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Random forests are a combination of tree predictors such that each tree depends on the values of a random vector sampled independently and with the same distribution for all trees in the forest. The generalization error for forests converges a.s. to a limit as the number of trees in the forest becomes large. The generalization error of a forest of tree classifiers depends on the strength of the individual trees in the forest and the correlation between them. Using a random selection of features to split each node yields error rates that compare favorably to Adaboost (Y. Freund & R. Schapire, Machine Learning: Proceedings of the Thirteenth International conference, * * *, 148-156), but are more robust with respect to noise. Internal estimates monitor error, strength, and correlation and these are used to show the response to increasing the number of features used in the splitting. Internal estimates are also used to measure variable importance. These ideas are also applicable to regression.}
+      \field{issn}{08856125}
+      \field{journaltitle}{Machine Learning}
+      \field{month}{10}
+      \field{title}{Random forests}
+      \field{volume}{45}
+      \field{year}{2001}
+      \field{pages}{5\bibrangedash 32}
+      \range{pages}{28}
+      \verb{doi}
+      \verb 10.1023/A:1010933404324
+      \endverb
+    \endentry
+    \entry{ChangCahngFung2014}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=98822269746de12469537c47da0c45a0}{%
+           family={Fung},
+           familyi={F\bibinitperiod},
+           given={Juan\bibnamedelimb Carlos\bibnamedelimb Chang\bibnamedelima Cahng},
+           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod\bibinitdelim C\bibinitperiod\bibinitdelim C\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Universidad Nacional Agraria la Molina}%
+      }
+      \strng{namehash}{98822269746de12469537c47da0c45a0}
+      \strng{fullhash}{98822269746de12469537c47da0c45a0}
+      \strng{fullhashraw}{98822269746de12469537c47da0c45a0}
+      \strng{bibnamehash}{98822269746de12469537c47da0c45a0}
+      \strng{authorbibnamehash}{98822269746de12469537c47da0c45a0}
+      \strng{authornamehash}{98822269746de12469537c47da0c45a0}
+      \strng{authorfullhash}{98822269746de12469537c47da0c45a0}
+      \strng{authorfullhashraw}{98822269746de12469537c47da0c45a0}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Se ha buscado una relación entre las anomalías de temperatura de la superficie del mar en el Atlántico tropical y la precipitación en la estación húmeda (octubre-marzo) del valle del Mantaro.}
+      \field{issn}{0255-0407}
+      \field{journaltitle}{Anales Científicos}
+      \field{month}{12}
+      \field{title}{La precipitación en el Valle del Mantaro y las anomalías de temperatura del Océano Atlántico Tropical}
+      \field{volume}{75}
+      \field{year}{2014}
+      \field{pages}{321}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.21704/ac.v75i2.970
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
